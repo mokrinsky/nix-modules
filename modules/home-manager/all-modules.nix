@@ -1,0 +1,9 @@
+[
+  ./brew.nix
+  ./java.nix
+  ./kaf.nix
+  ./rose-pine
+  ./saml2aws.nix
+  ./tokyonight
+  ./wireguard.nix
+]

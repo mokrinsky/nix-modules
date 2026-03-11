@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Refresh flake locks before pushing: inputs come from the local registry,
+# so this pins them to whatever the system currently uses.
+# A commit made here is not part of the running push (git has already picked
+# what to send), so if the locks changed, commit them and stop the push:
+# the next `git push` sends that commit as well.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+locks=(flake.lock docs/flake.lock)
+
+nix flake update --flake .
+# not nix-modules: docs locks it (path:../.) by the hash of the whole repo,
+# docs/flake.lock included, so it would change on every run. CI relocks it.
+nix flake update nixpkgs home-manager --flake ./docs
+
+if git diff --quiet HEAD -- "${locks[@]}"; then
+  exit 0
+fi
+
+# only the locks, whatever else is staged
+git commit -n -m "chore: automated pre-push flake.lock update" -- "${locks[@]}"
+echo "pre-push: flake locks updated in a new commit, run git push again" >&2
+exit 1

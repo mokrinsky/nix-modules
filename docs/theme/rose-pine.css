@@ -1,0 +1,485 @@
+/*
+ * Design tokens and base styles mirror the landing site, the webapi admin
+ * and flashcards (Rosé Pine / Rosé Pine Dawn, Inter + JetBrains Mono,
+ * terminal flavour), mapped onto mdBook's themes:
+ * Light and Rust are Dawn, Coal and Ayu are Rosé Pine, Navy is Moon.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap");
+
+:root {
+  --font-sans: "Inter";
+  --font-mono: "JetBrains Mono";
+  --mono-font: var(--font-mono), ui-monospace, monospace;
+  --code-font-size: 0.85em;
+  --content-max-width: 880px;
+}
+
+/* rosé pine dawn */
+.light,
+.rust,
+html:not(.js) {
+  --base: #faf4ed;
+  --surface: #fffaf3;
+  --overlay: #f2e9e1;
+  --muted: #9893a5;
+  --subtle: #797593;
+  --text: #575279;
+  --love: #b4637a;
+  --gold: #ea9d34;
+  --rose: #d7827e;
+  --pine: #286983;
+  --foam: #56949f;
+  --iris: #907aa9;
+  --hl-low: #f4ede8;
+  --hl-med: #dfdad9;
+  --hl-high: #cecacd;
+  --glow: 0.14;
+  --dot: color-mix(in srgb, var(--hl-high) 45%, transparent);
+  --color-scheme: light;
+}
+
+/* rosé pine */
+.coal,
+.ayu {
+  --base: #191724;
+  --surface: #1f1d2e;
+  --overlay: #26233a;
+  --muted: #6e6a86;
+  --subtle: #908caa;
+  --text: #e0def4;
+  --love: #eb6f92;
+  --gold: #f6c177;
+  --rose: #ebbcba;
+  --pine: #31748f;
+  --foam: #9ccfd8;
+  --iris: #c4a7e7;
+  --hl-low: #21202e;
+  --hl-med: #403d52;
+  --hl-high: #524f67;
+  --glow: 0.1;
+  --dot: color-mix(in srgb, var(--hl-med) 55%, transparent);
+  --color-scheme: dark;
+}
+
+/* rosé pine moon */
+.navy {
+  --base: #232136;
+  --surface: #2a273f;
+  --overlay: #393552;
+  --muted: #6e6a86;
+  --subtle: #908caa;
+  --text: #e0def4;
+  --love: #eb6f92;
+  --gold: #f6c177;
+  --rose: #ea9a97;
+  --pine: #3e8fb0;
+  --foam: #9ccfd8;
+  --iris: #c4a7e7;
+  --hl-low: #2a283e;
+  --hl-med: #44415a;
+  --hl-high: #56526e;
+  --glow: 0.1;
+  --dot: color-mix(in srgb, var(--hl-med) 55%, transparent);
+  --color-scheme: dark;
+}
+
+/* mdBook's own variables, for every theme */
+.light,
+.rust,
+.coal,
+.navy,
+.ayu,
+html:not(.js) {
+  --bg: var(--base);
+  --fg: var(--text);
+
+  --sidebar-bg: var(--surface);
+  --sidebar-fg: var(--subtle);
+  --sidebar-non-existant: var(--muted);
+  --sidebar-active: var(--rose);
+  --sidebar-spacer: var(--hl-med);
+  --sidebar-header-border-color: var(--rose);
+
+  --scrollbar: var(--hl-high);
+
+  --icons: var(--muted);
+  --icons-hover: var(--rose);
+
+  --links: var(--foam);
+  --inline-code-color: var(--love);
+
+  --theme-popup-bg: var(--surface);
+  --theme-popup-border: var(--hl-med);
+  --theme-hover: var(--overlay);
+
+  --quote-bg: color-mix(in srgb, var(--iris) 7%, transparent);
+  --quote-border: var(--iris);
+  --warning-border: var(--gold);
+
+  --table-border-color: var(--hl-med);
+  --table-header-bg: transparent;
+  --table-alternate-bg: transparent;
+
+  --searchbar-border-color: var(--hl-med);
+  --searchbar-bg: var(--surface);
+  --searchbar-fg: var(--text);
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: var(--subtle);
+  --searchresults-border-color: var(--hl-med);
+  --searchresults-li-bg: var(--overlay);
+  --search-mark-bg: color-mix(in srgb, var(--gold) 35%, transparent);
+
+  --blockquote-note-color: var(--foam);
+  --blockquote-tip-color: var(--pine);
+  --blockquote-important-color: var(--iris);
+  --blockquote-warning-color: var(--gold);
+  --blockquote-caution-color: var(--love);
+
+  --footnote-highlight: var(--rose);
+  --overlay-bg: color-mix(in srgb, var(--base) 70%, transparent);
+}
+
+html {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color-scheme: var(--color-scheme);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--base);
+  background-image:
+    radial-gradient(
+      50rem 24rem at 0% 0%,
+      color-mix(in srgb, var(--rose) calc(var(--glow) * 100%), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 24rem at 100% 8%,
+      color-mix(in srgb, var(--iris) calc(var(--glow) * 90%), transparent),
+      transparent 70%
+    ),
+    radial-gradient(circle at 1px 1px, var(--dot) 0.75px, transparent 0);
+  background-size:
+    auto,
+    auto,
+    22px 22px;
+  background-attachment: fixed;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--hl-high);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* chrome */
+
+.menu-bar,
+.menu-bar.bordered,
+#mdbook-menu-bar,
+#mdbook-menu-bar.bordered {
+  background: color-mix(in srgb, var(--base) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end-color: var(--hl-med);
+}
+
+.menu-title {
+  font-family: var(--mono-font);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--rose) 5%, var(--love) 55%, var(--iris) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar {
+  font-family: var(--mono-font);
+  font-size: 1.3rem;
+  border-inline-end: 1px solid var(--hl-med);
+}
+
+.chapter li.chapter-item {
+  line-height: 1.5;
+}
+
+.chapter li a:hover,
+.chapter a.active {
+  color: var(--rose);
+}
+
+.chapter strong {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.nav-chapters,
+.mobile-nav-chapters {
+  color: var(--muted);
+}
+
+.nav-chapters:hover {
+  color: var(--rose);
+}
+
+#mdbook-searchbar,
+#searchbar {
+  border-radius: 6px;
+  font-family: var(--mono-font);
+}
+
+/* content */
+
+.content h1,
+.content h2,
+.content h3,
+.content h4 {
+  font-family: var(--mono-font);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.content h1 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.content h1 a.header,
+.content h1 a.header:visited {
+  background: linear-gradient(100deg, var(--rose) 5%, var(--love) 55%, var(--iris) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* beats mdBook's link colours whatever their specificity */
+  -webkit-text-fill-color: transparent;
+}
+
+.content h2 {
+  font-size: 1.15em;
+  margin-block-start: 2.2em;
+  padding-block-start: 1.2em;
+  border-block-start: 1px dashed var(--hl-med);
+}
+
+.content h2::before {
+  content: "## ";
+  color: var(--rose);
+}
+
+.content h3 {
+  font-size: 1em;
+}
+
+.content h3::before {
+  content: "### ";
+  color: var(--iris);
+}
+
+.content a.header,
+.content a.header:visited {
+  color: var(--text);
+}
+
+.content a:not(.header) {
+  color: var(--foam);
+  text-decoration: underline;
+  text-decoration-color: var(--hl-high);
+  text-underline-offset: 3px;
+}
+
+.content a:not(.header):hover {
+  text-decoration-color: var(--foam);
+}
+
+.content em {
+  color: var(--iris);
+}
+
+.content li::marker {
+  color: var(--rose);
+}
+
+.content hr {
+  border: 0;
+  border-top: 1px dashed var(--hl-high);
+}
+
+.content blockquote {
+  border-inline-start: 2px solid var(--iris);
+  border-block: 0;
+  color: var(--subtle);
+}
+
+/* code */
+
+code {
+  font-family: var(--mono-font);
+}
+
+:not(pre) > code,
+.content :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--overlay);
+  color: var(--love);
+}
+
+/* inline code inside links keeps the link colour */
+.content a :not(pre) > code,
+.content a > code {
+  color: inherit;
+  background: color-mix(in srgb, var(--foam) 10%, transparent);
+}
+
+pre,
+.content pre {
+  border: 1px solid var(--hl-med);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+pre > code.hljs,
+.hljs {
+  background: transparent;
+  color: var(--text);
+  padding: 0.8em 1em;
+}
+
+pre > .buttons button {
+  color: var(--muted);
+  background: var(--surface);
+  border-color: var(--hl-med);
+}
+
+/* rosé pine syntax highlighting, overriding mdBook's per-theme ones */
+html .hljs-comment,
+html .hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+
+html .hljs-keyword,
+html .hljs-selector-tag,
+html .hljs-meta-keyword,
+html .hljs-doctag {
+  color: var(--pine);
+}
+
+html .hljs-string,
+html .hljs-regexp,
+html .hljs-addition {
+  color: var(--gold);
+}
+
+html .hljs-number,
+html .hljs-literal,
+html .hljs-symbol,
+html .hljs-bullet {
+  color: var(--rose);
+}
+
+html .hljs-title,
+html .hljs-section,
+html .hljs-function,
+html .hljs-name {
+  color: var(--rose);
+}
+
+html .hljs-attr,
+html .hljs-attribute,
+html .hljs-variable,
+html .hljs-template-variable,
+html .hljs-property {
+  color: var(--foam);
+}
+
+html .hljs-built_in,
+html .hljs-builtin-name,
+html .hljs-type,
+html .hljs-class .hljs-title {
+  color: var(--love);
+}
+
+html .hljs-meta,
+html .hljs-subst,
+html .hljs-tag,
+html .hljs-link {
+  color: var(--iris);
+}
+
+html .hljs-deletion {
+  color: var(--love);
+}
+
+html .hljs-punctuation,
+html .hljs-operator {
+  color: var(--subtle);
+}
+
+/* tables */
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.35rem;
+}
+
+/* only the description column wraps (packages page) */
+.content table td {
+  white-space: nowrap;
+}
+
+.content table td:nth-child(3) {
+  white-space: normal;
+  min-width: 24ch;
+}
+
+.content table thead,
+.content table thead tr {
+  background: transparent;
+}
+
+.content table th {
+  font-family: var(--mono-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--subtle);
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--hl-med);
+}
+
+.content table td {
+  border: 0;
+  border-bottom: 1px dashed var(--hl-med);
+  vertical-align: top;
+}
+
+.content table tbody tr:nth-child(2n) {
+  background: transparent;
+}
+
+.content table tbody tr:hover {
+  background: color-mix(in srgb, var(--overlay) 60%, transparent);
+}
+
+/* theme popup */
+
+.theme-popup {
+  border-radius: 6px;
+  font-family: var(--mono-font);
+}
+
+.theme-popup .theme:hover {
+  color: var(--rose);
+}

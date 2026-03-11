@@ -1,0 +1,23 @@
+diff --git a/themes/Rosé Pine.theme b/themes/Rosé Pine.theme
+index 5ba9d93..631d634 100644
+--- a/themes/Rosé Pine.theme	
++++ b/themes/Rosé Pine.theme	
+@@ -7,7 +7,9 @@ fish_color_quote f6c177
+ fish_color_redirection 31748f
+ fish_color_end 908caa
+ fish_color_error eb6f92
++fish_color_status d20f39
+ fish_color_param ebbcba
++fish_color_option 31748f
+ fish_color_comment 908caa
+ # fish_color_match --background=brblue
+ fish_color_selection --reverse
+@@ -22,7 +24,7 @@ fish_color_host 9ccfd8
+ fish_color_host_remote c4a7e7
+ fish_color_cancel e0def4
+ fish_color_search_match --background=191724
+-fish_color_valid_path
++fish_color_valid_path e0def4
+ 
+ # pager color variables
+ # https://fishshell.com/docs/current/interactive.html#pager-color-variables
