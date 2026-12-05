@@ -39,4 +39,32 @@ pages:
     paths:
       - public
   rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+update:
+  image: nixos/nix:latest
+  variables:
+    NIX_CONFIG: "experimental-features = nix-command flakes"
+    NIX_PATH: "nixpkgs=flake:nixpkgs"
+    GIT_DEPTH: 0
+  script:
+    - git config user.name "gitlab-ci"
+    - git config user.email "gitlab-ci@${CI_SERVER_HOST}"
+    - |
+      rev=$(nix eval --raw --impure --expr \
+        '(builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked.rev')
+      nix registry add nixpkgs "github:NixOS/nixpkgs/$rev"
+    - status=0
+    - nix run --no-write-lock-file --override-input nixpkgs "github:NixOS/nixpkgs/$rev" .#update || status=$?
+    - |
+      if [ "$(git rev-list --count "$CI_COMMIT_SHA"..HEAD)" -gt 0 ]; then
+        git log --oneline "$CI_COMMIT_SHA"..HEAD
+        git push "https://oauth2:${UPDATE_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_DEFAULT_BRANCH}"
+      else
+        echo "nothing to update"
+      fi
+    - exit $status
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
