@@ -2,25 +2,20 @@ pages:
   image: nixos/nix:latest
   variables:
     NIX_CONFIG: "experimental-features = nix-command flakes"
-    # local binary cache inside the project dir, the only place GitLab can cache
     NIX_CACHE_DIR: "$CI_PROJECT_DIR/.nix-cache"
   cache:
     key: nix
     paths:
       - .nix-cache
-    # keep what was built even if the job fails later
     when: always
   before_script:
-    # nix initializes the cache itself on first use
     - mkdir -p "$NIX_CACHE_DIR"
-    # push every locally built path into the cache, fetched ones are on cache.nixos.org anyway
     - |
       cat > /tmp/upload-to-cache <<EOF
       #!/bin/sh
       exec nix copy --to "file://$NIX_CACHE_DIR" \$OUT_PATHS
       EOF
     - chmod +x /tmp/upload-to-cache
-    # the local cache is unsigned, hence require-sigs = false
     - |
       cat >> /etc/nix/nix.conf <<EOF
       extra-substituters = file://$NIX_CACHE_DIR
@@ -28,11 +23,15 @@ pages:
       post-build-hook = /tmp/upload-to-cache
       EOF
   script:
-    - nix registry add nixpkgs github:NixOS/nixpkgs/nixos-26.05
-    - nix registry add home-manager github:nix-community/home-manager/release-26.05
     - cd docs
+    - |
+      locked_rev() {
+        nix eval --raw --impure --expr \
+          "(builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.\"$1\".locked.rev"
+      }
+      nix registry add nixpkgs "github:NixOS/nixpkgs/$(locked_rev nixpkgs)"
+      nix registry add home-manager "github:nix-community/home-manager/$(locked_rev home-manager)"
     - nix flake update nixpkgs home-manager nix-modules
-    # mdBook uses relative links, so the Pages subpath needs no configuration
     - nix build .#docs
     - cp -rL result ../public
     - chmod -R u+w ../public
