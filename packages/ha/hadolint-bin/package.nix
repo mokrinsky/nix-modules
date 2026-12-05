@@ -8,27 +8,14 @@
 }:
 let
   version = "2.15.1";
-
-  hashes = {
-    linux-x86_64 = "sha256-xxh9uU7u7KlWUZpq8XGtwxRTlBoed3lh9uaA9pfIxQc=";
-    macos-arm64 = "sha256-XAnzIT+OQEBqvgSCM9mF7r7zNtSmogAhvkf622z0gKI=";
-  };
-
-  assets = {
-    x86_64-linux = "linux-x86_64";
-    aarch64-darwin = "macos-arm64";
-  };
-
-  inherit (stdenvNoCC.hostPlatform) system;
-  asset = assets.${system} or (throw "hadolint-bin: unsupported system ${system}");
 in
 stdenvNoCC.mkDerivation {
   pname = "hadolint-bin";
   inherit version;
 
   src = fetchurl {
-    url = "https://github.com/hadolint/hadolint/releases/download/v${version}/hadolint-${asset}";
-    hash = hashes.${asset};
+    url = "https://github.com/hadolint/hadolint/releases/download/v${version}/hadolint-macos-arm64";
+    hash = "sha256-XAnzIT+OQEBqvgSCM9mF7r7zNtSmogAhvkf622z0gKI=";
   };
 
   dontUnpack = true;
@@ -56,7 +43,7 @@ stdenvNoCC.mkDerivation {
     changelog = "https://github.com/hadolint/hadolint/releases/tag/v${version}";
     license = lib.licenses.gpl3Only;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = builtins.attrNames assets;
+    platforms = lib.platforms.darwin;
     mainProgram = "hadolint";
   };
 }

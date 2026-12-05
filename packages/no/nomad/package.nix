@@ -60,6 +60,7 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/hashicorp/nomad/blob/v${finalAttrs.version}/CHANGELOG.md";
     mainProgram = "nomad";
     license = lib.licenses.bsl11;
+    platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       rushmorem
       techknowlogick

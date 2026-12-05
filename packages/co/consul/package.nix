@@ -52,7 +52,7 @@ buildGoModule (finalAttrs: {
     description = "Tool for service discovery, monitoring and configuration";
     changelog = "https://github.com/hashicorp/consul/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://www.consul.io/";
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    platforms = lib.platforms.linux;
     license = lib.licenses.bsl11;
     maintainers = with lib.maintainers; [
       vdemeester

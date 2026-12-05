@@ -77,6 +77,7 @@ buildGo127Module rec {
     '';
     homepage = "https://fluxcd.io";
     license = lib.licenses.asl20;
+    platforms = lib.platforms.darwin;
     mainProgram = "flux";
   };
 }

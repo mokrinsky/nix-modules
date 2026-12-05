@@ -139,6 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Replacement for a shell history which records additional commands context with optional encrypted synchronization between machines";
     homepage = "https://github.com/atuinsh/atuin";
     license = lib.licenses.mit;
+    platforms = lib.platforms.darwin;
     mainProgram = "atuin";
   };
 })

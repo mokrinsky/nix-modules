@@ -76,6 +76,7 @@ buildGoModule (finalAttrs: {
     description = "Tool for managing secrets";
     changelog = "https://github.com/hashicorp/vault/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.bsl11;
+    platforms = lib.platforms.linux;
     mainProgram = "vault";
     maintainers = with lib.maintainers; [
       rushmorem
