@@ -49,7 +49,11 @@ buildGo126Module (finalAttrs: {
     "pause"
   ];
 
-  patches = [ ./fixup-addonmanager-lib-path.patch ];
+  # not in `patches`: nix-update checks those by building the package with only $out,
+  # which fails for a multi-output package and aborts the update
+  postPatch = ''
+    patch -p1 < ${./fixup-addonmanager-lib-path.patch}
+  '';
 
   WHAT = lib.concatStringsSep " " components;
 

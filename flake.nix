@@ -70,26 +70,30 @@
             pkgs.writeShellApplication {
               name = "update";
 
-              text = lib.concatStringsSep "\n" (
-                lib.mapAttrsToList (
-                  name: pkg:
-                  if pkg ? updateScript && (lib.isList pkg.updateScript) then
-                    lib.escapeShellArgs (
-                      if (lib.match "nix-update|.*/nix-update" (lib.head pkg.updateScript) != null) then
-                        pkg.updateScript
-                        ++ [
-                          "--commit"
-                          name
-                        ]
-                      else
-                        pkg.updateScript
-                    )
-                  else if pkg ? updateScript then
-                    "${toString pkg.updateScript} git"
-                  else
-                    "# no update script for ${name}"
-                ) self.legacyPackages.${pkgs.stdenv.hostPlatform.system}
-              );
+              text =
+                "export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1\n"
+                + lib.concatStringsSep "\n" (
+                  lib.mapAttrsToList (
+                    name: pkg:
+                    if pkg ? updateScript && (lib.isList pkg.updateScript) then
+                      lib.escapeShellArgs (
+                        if (lib.match "nix-update|.*/nix-update" (lib.head pkg.updateScript) != null) then
+                          pkg.updateScript
+                          ++ [
+                            "--commit"
+                            name
+                          ]
+                        else
+                          pkg.updateScript
+                      )
+                    else if pkg ? updateScript && lib.isPath pkg.updateScript then
+                      ''"$(git rev-parse --show-toplevel)"${lib.escapeShellArg (lib.removePrefix (toString self) (toString pkg.updateScript))} git''
+                    else if pkg ? updateScript then
+                      "${toString pkg.updateScript} git"
+                    else
+                      "# no update script for ${name}"
+                  ) self.legacyPackages.${pkgs.stdenv.hostPlatform.system}
+                );
             }
           );
         };

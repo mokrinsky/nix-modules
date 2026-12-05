@@ -45,14 +45,17 @@ tmuxPlugins.mkTmuxPlugin {
     runHook postCheck
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
-  };
-
   meta = {
     homepage = "https://github.com/ofirgall/tmux-window-name";
     description = "Tmux plugin that names windows smartly, like IDEs do for tabs";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
+  };
+}
+# mkTmuxPlugin replaces passthru.updateScript with a bare nix-update-script,
+# which cannot tell the version of a package pinned to a commit
+// {
+  updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 }

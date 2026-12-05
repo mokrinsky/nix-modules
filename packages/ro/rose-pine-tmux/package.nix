@@ -16,14 +16,17 @@ tmuxPlugins.mkTmuxPlugin {
     hash = "sha256-Uv+j4sV+EO1RuQW73637S2DaZtNKJEpI3DNuOxmPDc4=";
   };
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
-  };
-
   meta = {
     homepage = "https://github.com/rose-pine/tmux";
     description = "Rose Pine theme for tmux";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
+  };
+}
+# mkTmuxPlugin replaces passthru.updateScript with a bare nix-update-script,
+# which cannot tell the version of a package pinned to a commit
+// {
+  updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 }

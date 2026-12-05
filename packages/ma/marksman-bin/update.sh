@@ -10,12 +10,7 @@
 
 set -eu -o pipefail
 
-# `nix run .#update` runs the copy from the flake source in the store,
-# map it back to the same directory in the checkout
 dir=$(cd -- "$(dirname -- "$0")" >/dev/null 2>&1 && pwd -P)
-case "$dir" in
-  /nix/store/*) dir="$(git rev-parse --show-toplevel)/$(echo "$dir" | cut -d/ -f5-)" ;;
-esac
 pkg="$dir/package.nix"
 cd "$dir"
 

@@ -41,14 +41,17 @@ tmuxPlugins.mkTmuxPlugin {
     patchShebangs plugin.sh.tmux plugin/build.py
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
-  };
-
   meta = {
     homepage = "https://github.com/alexwforsythe/tmux-which-key";
     description = "Tmux plugin that allows users to select actions from a customizable popup menu";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
+  };
+}
+# mkTmuxPlugin replaces passthru.updateScript with a bare nix-update-script,
+# which cannot tell the version of a package pinned to a commit
+// {
+  updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 }

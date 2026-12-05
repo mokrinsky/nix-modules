@@ -4,10 +4,7 @@
 set -x -eu -o pipefail
 
 NIXPKGS_PATH="$(git rev-parse --show-toplevel)"
-FLUXCD_PATH="$(
-  cd -- "$(dirname "$0")" >/dev/null 2>&1
-  pwd -P | cut -d'/' -f5-
-)"
+FLUXCD_PATH="$(cd -- "$(dirname -- "$0")" >/dev/null 2>&1 && pwd -P)"
 
 OLD_VERSION="$(nix eval --impure -E "with import $NIXPKGS_PATH {}; fluxcd.version or (builtins.parseDrvName fluxcd.name).version" | tr -d '"')"
 LATEST_TAG=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} --silent https://api.github.com/repos/fluxcd/flux2/releases/latest | jq -r '.tag_name')
@@ -29,7 +26,7 @@ if [ ! "$OLD_VERSION" = "$LATEST_VERSION" ]; then
   setKV vendorHash "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" # The same as lib.fakeHash
 
   set +e
-  VENDOR_SHA256=$(nix build "$NIXPKGS_PATH"#fluxcd --no-link 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
+  VENDOR_SHA256=$(NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-build "$NIXPKGS_PATH" -A fluxcd.goModules --no-out-link 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
   VENDOR_HASH=$(nix hash to-sri "$VENDOR_SHA256" --type sha256)
   set -e
 
