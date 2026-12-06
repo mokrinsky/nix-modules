@@ -1,17 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices"
-  ],
-  "labels": [
-    "dependencies"
-  ],
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": [
-        "/\\.gitlab-ci\\.ya?ml$/"
-      ],
+      "managerFilePatterns": ["/\\.gitlab-ci\\.ya?ml$/"],
       "matchStrings": [
         "\\s?_IMAGE:\\s['\"](?<registryUrls>.*?)\\/(?<depName>.*?):(?<currentValue>.*)['\"]"
       ],
@@ -19,9 +13,7 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": [
-        "/\\.gitlab-ci\\.ya?ml$/"
-      ],
+      "managerFilePatterns": ["/\\.gitlab-ci\\.ya?ml$/"],
       "matchStrings": [
         "\\s?image:\\s['\"](?<registryUrls>.*?)\\/(?<depName>.*?):(?<currentValue>.*)['\"]"
       ],

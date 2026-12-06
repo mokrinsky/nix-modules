@@ -1,2 +1,3 @@
 [
+  ./patroni.nix
 ]
