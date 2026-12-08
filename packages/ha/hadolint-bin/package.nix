@@ -7,7 +7,7 @@
   fetchurl,
 }:
 let
-  version = "2.15.1";
+  version = "2.16.1";
 in
 stdenvNoCC.mkDerivation {
   pname = "hadolint-bin";
