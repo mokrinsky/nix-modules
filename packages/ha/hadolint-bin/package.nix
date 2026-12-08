@@ -5,6 +5,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  nix-update-script,
 }:
 let
   version = "2.16.1";
@@ -15,7 +16,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/hadolint/hadolint/releases/download/v${version}/hadolint-macos-arm64";
-    hash = "sha256-XAnzIT+OQEBqvgSCM9mF7r7zNtSmogAhvkf622z0gKI=";
+    hash = "sha256-nARTm9DrYwawe7QkMQE93CCZ89PiNjRJ3xFwkAjWFxI=";
   };
 
   dontUnpack = true;
@@ -35,7 +36,7 @@ stdenvNoCC.mkDerivation {
     runHook postInstallCheck
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Dockerfile linter, validate inline bash, written in Haskell (prebuilt binary)";
