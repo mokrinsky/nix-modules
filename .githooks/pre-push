@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Refresh flake locks before pushing: inputs come from the local registry,
-# so this pins them to whatever the system currently uses.
+# Refresh flake locks before pushing. The inputs are pinned to what a system
+# flake locks when `git config nix-modules.pinFrom <dir>` points at one, so CI
+# can build the packages for a nixpkgs bump before the system switches to it.
+# Without it they come from the local registry, i.e. whatever the system
+# currently uses.
 # A commit made here is not part of the running push (git has already picked
 # what to send), so if the locks changed, commit them and stop the push:
 # the next `git push` sends that commit as well.
@@ -8,11 +11,30 @@ set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 locks=(flake.lock docs/flake.lock)
+pin_from=$(git config --type=path --get nix-modules.pinFrom || true)
 
-nix flake update --flake .
+# lock the given inputs of a flake
+relock() {
+  local flake=$1
+  shift
+  if [ -z "$pin_from" ]; then
+    nix flake update "$@" --flake "$flake"
+    return
+  fi
+  local args=() input ref
+  for input in "$@"; do
+    ref=$(nix eval --raw --impure --expr "
+      let lock = builtins.fromJSON (builtins.readFile \"$pin_from/flake.lock\");
+      in builtins.flakeRefToString lock.nodes.\${lock.nodes.root.inputs.\"$input\"}.locked")
+    args+=(--override-input "$input" "$ref")
+  done
+  nix flake lock "$flake" "${args[@]}"
+}
+
+relock . nixpkgs
 # not nix-modules: docs locks it (path:../.) by the hash of the whole repo,
 # docs/flake.lock included, so it would change on every run. CI relocks it.
-nix flake update nixpkgs home-manager --flake ./docs
+relock ./docs nixpkgs home-manager
 
 if git diff --quiet HEAD -- "${locks[@]}"; then
   exit 0
