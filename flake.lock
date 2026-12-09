@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796345782,
-        "narHash": "sha256-5RCZlbjoK8oUQgaTdc1FZdjNvvrT9RgpVYkoboAKxk8=",
-        "path": "/nix/store/dn58na152nivgrhrwq24aid7d94h0j1i-source",
-        "rev": "a9fa3df918792cfe4c63b20626d8ce511b9328b5",
-        "type": "path"
+        "lastModified": 1796786600,
+        "narHash": "sha256-G8LaH/NOQS+04fAQAzG/Iyeb0sUnBunCW+2Z2RunpfE=",
+        "rev": "e0484d2db15eb1444ff4f09aa26c59d568179f91",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1131303.e0484d2db15e/nixexprs.tar.zst?lastModified=1796786600&narHash=sha256-G8LaH/NOQS%2B04fAQAzG/Iyeb0sUnBunCW%2B2Z2RunpfE%3D&rev=e0484d2db15eb1444ff4f09aa26c59d568179f91"
       },
       "original": {
         "id": "nixpkgs",
