@@ -402,6 +402,8 @@ in
           TimeoutSec = 30;
           ExecReload = "${pkgs.coreutils}/bin/kill -s HUP $MAINPID";
           KillMode = "process";
+          RuntimeDirectory = "postgresql";
+          RuntimeDirectoryMode = "0755";
         }
         (lib.mkIf
           (
