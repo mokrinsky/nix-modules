@@ -15,8 +15,11 @@
         "type": "github"
       },
       "original": {
-        "id": "home-manager",
-        "type": "indirect"
+        "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
+        "type": "github"
       }
     },
     "nix-modules": {
@@ -26,15 +29,14 @@
         ]
       },
       "locked": {
-        "lastModified": 0,
-        "narHash": "sha256-afIM9TmoOMlTjYlLoCGa55Eh+j1N2/R0SNMwpo3qpFM=",
         "path": "../.",
         "type": "path"
       },
       "original": {
         "path": "../.",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "nixpkgs": {
       "locked": {
@@ -42,7 +44,7 @@
         "narHash": "sha256-G8LaH/NOQS+04fAQAzG/Iyeb0sUnBunCW+2Z2RunpfE=",
         "rev": "e0484d2db15eb1444ff4f09aa26c59d568179f91",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1131303.e0484d2db15e/nixexprs.tar.zst?lastModified=1796786600&narHash=sha256-G8LaH/NOQS%2B04fAQAzG/Iyeb0sUnBunCW%2B2Z2RunpfE%3D&rev=e0484d2db15eb1444ff4f09aa26c59d568179f91"
+        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1131303.e0484d2db15e/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
