@@ -39,7 +39,7 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "trigger"
       when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
@@ -68,3 +68,27 @@ update:
     - exit $status
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+pin:
+  image: nixos/nix:latest
+  variables:
+    NIX_CONFIG: "experimental-features = nix-command flakes"
+    PIN_FROM_URL: "https://raw.githubusercontent.com/mokrinsky/dotfiles/master/flake.lock"
+  script:
+    - git config user.name "gitlab-ci"
+    - git config user.email "gitlab-ci@${CI_SERVER_HOST}"
+    - mkdir -p /tmp/pin-from
+    - cp "$(nix eval --raw --impure --expr "builtins.fetchurl \"$PIN_FROM_URL\"")" /tmp/pin-from/flake.lock
+    - status=0
+    - GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=nix-modules.pinFrom GIT_CONFIG_VALUE_0=/tmp/pin-from .githooks/pre-push || status=$?
+    - |
+      if [ "$(git rev-list --count "$CI_COMMIT_SHA"..HEAD)" -gt 0 ]; then
+        git show --stat HEAD
+        git push "https://oauth2:${UPDATE_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_DEFAULT_BRANCH}"
+      elif [ "$status" -ne 0 ]; then
+        exit "$status"
+      else
+        echo "locks already match"
+      fi
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
