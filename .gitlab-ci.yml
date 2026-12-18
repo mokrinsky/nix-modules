@@ -75,6 +75,14 @@ pin:
     NIX_CONFIG: "experimental-features = nix-command flakes"
     PIN_FROM_URL: "https://raw.githubusercontent.com/mokrinsky/dotfiles/master/flake.lock"
   script:
+    - |
+      if [ -n "${TRIGGER_PAYLOAD:-}" ]; then
+        ref=$(nix eval --raw --impure --expr "(builtins.fromJSON (builtins.readFile \"$TRIGGER_PAYLOAD\")).ref or \"\"")
+        if [ "$ref" != "refs/heads/master" ]; then
+          echo "skipping webhook for ${ref:-unknown ref}"
+          exit 0
+        fi
+      fi
     - git config user.name "gitlab-ci"
     - git config user.email "gitlab-ci@${CI_SERVER_HOST}"
     - mkdir -p /tmp/pin-from
