@@ -15,11 +15,8 @@
         "type": "github"
       },
       "original": {
-        "narHash": "sha256-OOuIG3z2opCga47+/GvUKIxi47Xdslk0OCxGDE6A5ng=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "51bc9304396d3db61783985de641b2b02ab02ff0",
-        "type": "github"
+        "id": "home-manager",
+        "type": "indirect"
       }
     },
     "nix-modules": {
@@ -29,14 +26,15 @@
         ]
       },
       "locked": {
+        "lastModified": 0,
+        "narHash": "sha256-afIM9TmoOMlTjYlLoCGa55Eh+j1N2/R0SNMwpo3qpFM=",
         "path": "../.",
         "type": "path"
       },
       "original": {
         "path": "../.",
         "type": "path"
-      },
-      "parent": []
+      }
     },
     "nixpkgs": {
       "locked": {
@@ -44,7 +42,7 @@
         "narHash": "sha256-17a5Kb9bSgX64eWX5IVpTtIPxlmiPHwaRHboTSm2vg0=",
         "rev": "ed6469a1edf67078e198fe16bb792bd6e69ad662",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1132467.ed6469a1edf6/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1132467.ed6469a1edf6/nixexprs.tar.zst?lastModified=1797528191&narHash=sha256-17a5Kb9bSgX64eWX5IVpTtIPxlmiPHwaRHboTSm2vg0%3D&rev=ed6469a1edf67078e198fe16bb792bd6e69ad662"
       },
       "original": {
         "id": "nixpkgs",
