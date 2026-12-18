@@ -70,7 +70,7 @@ update:
     - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 pin:
-  image: ghcr.io/lix-project/lix:2.95.4
+  image: ghcr.io/lix-project/lix:2.96.0
   variables:
     NIX_CONFIG: "experimental-features = nix-command flakes"
     PIN_FROM_URL: "https://raw.githubusercontent.com/mokrinsky/dotfiles/master/flake.lock"
