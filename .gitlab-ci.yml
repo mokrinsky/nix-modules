@@ -76,8 +76,8 @@ pin:
     PIN_FROM_URL: "https://raw.githubusercontent.com/mokrinsky/dotfiles/master/flake.lock"
   script:
     - |
-      if [ -n "${TRIGGER_PAYLOAD:-}" ]; then
-        ref=$(nix eval --raw --impure --expr "(builtins.fromJSON (builtins.readFile \"$TRIGGER_PAYLOAD\")).ref or \"\"")
+      if [ -n "${TRIGGER_REQUEST_BODY:-}" ]; then
+        ref=$(nix eval --raw --impure --expr "(builtins.fromJSON (builtins.readFile \"$TRIGGER_REQUEST_BODY\")).ref or \"\"")
         if [ "$ref" != "refs/heads/master" ]; then
           echo "skipping webhook for ${ref:-unknown ref}"
           exit 0
