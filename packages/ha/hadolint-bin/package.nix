@@ -8,7 +8,7 @@
   nix-update-script,
 }:
 let
-  version = "2.16.1";
+  version = "2.17.0";
 in
 stdenvNoCC.mkDerivation {
   pname = "hadolint-bin";
@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/hadolint/hadolint/releases/download/v${version}/hadolint-macos-arm64";
-    hash = "sha256-nARTm9DrYwawe7QkMQE93CCZ89PiNjRJ3xFwkAjWFxI=";
+    hash = "sha256-uzNCHrgQSUP2IDllauuDlqL7wSmj+D9lghfFTKEMBPI=";
   };
 
   dontUnpack = true;
