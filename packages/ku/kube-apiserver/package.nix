@@ -1,33 +1,38 @@
-{ lib, kubernetes }:
+{
+  lib,
+  stdenv,
+  kubernetes-unwrapped,
+  installShellFiles,
+}:
 
-kubernetes.overrideAttrs (prevAttrs: {
+stdenv.mkDerivation {
   pname = "kube-apiserver";
+  # version is bumped via kubernetes-unwrapped's updateScript
+  inherit (kubernetes-unwrapped) version;
 
-  # version is bumped via kubernetes' own updateScript
-  passthru = removeAttrs prevAttrs.passthru [ "updateScript" ];
+  dontUnpack = true;
+
+  nativeBuildInputs = [ installShellFiles ];
 
   outputs = [
     "out"
     "man"
   ];
 
-  WHAT = lib.concatStringsSep " " [
-    "cmd/kube-apiserver"
-  ];
-
   installPhase = ''
     runHook preInstall
-    install -D _output/local/go/bin/kube-apiserver -t $out/bin
+    install -D ${kubernetes-unwrapped}/bin/kube-apiserver -t $out/bin
 
-    installManPage docs/man/man1/kube-apiserver*
+    installManPage ${kubernetes-unwrapped.man}/share/man/man1/kube-apiserver*
 
     runHook postInstall
   '';
 
-  meta = kubernetes.meta // {
+  meta = {
     description = "Kubernetes API Server";
+    license = lib.licenses.asl20;
     homepage = "https://github.com/kubernetes/kubernetes";
     mainProgram = "kube-apiserver";
     platforms = lib.platforms.linux;
   };
-})
+}

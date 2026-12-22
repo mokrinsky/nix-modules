@@ -1,45 +1,22 @@
 {
   lib,
-  buildGoModule,
-  fetchFromGitHub,
-  which,
+  stdenv,
+  kubernetes-unwrapped,
   makeWrapper,
-  rsync,
   installShellFiles,
-  runtimeShell,
   kubectl,
   nixosTests,
-  nix-update-script,
-
-  components ? [
-    "cmd/kubeadm"
-    "cmd/kubelet"
-    "cmd/kube-apiserver"
-    "cmd/kube-controller-manager"
-    "cmd/kube-proxy"
-    "cmd/kube-scheduler"
-  ],
 }:
 
-buildGoModule (finalAttrs: {
+stdenv.mkDerivation {
   pname = "kubernetes";
-  version = "1.38.0";
+  # version is bumped via kubernetes-unwrapped's updateScript
+  inherit (kubernetes-unwrapped) version;
 
-  src = fetchFromGitHub {
-    owner = "kubernetes";
-    repo = "kubernetes";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-6ozOr5Ml3HMrfA3YD0Qhfaxw9RvDxdB0eE2Aad3eoUo=";
-  };
-
-  vendorHash = null;
-
-  doCheck = false;
+  dontUnpack = true;
 
   nativeBuildInputs = [
     makeWrapper
-    which
-    rsync
     installShellFiles
   ];
 
@@ -49,46 +26,30 @@ buildGoModule (finalAttrs: {
     "pause"
   ];
 
-  # not in `patches`: nix-update checks those by building the package with only $out,
-  # which fails for a multi-output package and aborts the update
-  postPatch = ''
-    patch -p1 < ${./fixup-addonmanager-lib-path.patch}
-  '';
-
-  WHAT = lib.concatStringsSep " " components;
-
-  buildPhase = ''
-    runHook preBuild
-    substituteInPlace "hack/update-generated-docs.sh" --replace-warn "make" "make SHELL=${runtimeShell}"
-    patchShebangs ./hack ./cluster/addons/addon-manager
-    make "SHELL=${runtimeShell}" "WHAT=$WHAT"
-    ./hack/update-generated-docs.sh
-    runHook postBuild
-  '';
-
   installPhase = ''
     runHook preInstall
-    for p in $WHAT; do
-      install -D _output/local/go/bin/''${p##*/} -t $out/bin
+    for p in kubeadm kubelet kube-apiserver kube-controller-manager kube-proxy kube-scheduler; do
+      install -D ${kubernetes-unwrapped}/bin/$p -t $out/bin
     done
 
-    cc build/pause/linux/pause.c -o pause
-    install -D pause -t $pause/bin
+    install -D ${kubernetes-unwrapped.pause}/bin/pause -t $pause/bin
 
-    rm docs/man/man1/kubectl*
-    installManPage docs/man/man1/*.[1-9]
+    # kubectl has its own man pages
+    mkdir -p $man/share/man/man1
+    find ${kubernetes-unwrapped.man}/share/man/man1 -type f ! -name 'kubectl*' \
+      -exec install -m 444 -t $man/share/man/man1 {} +
 
     ln -s ${kubectl}/bin/kubectl $out/bin/kubectl
 
     # Unfortunately, kube-addons-main.sh only looks for the lib file in either the
     # current working dir or in /opt. We have to patch this for now.
-    substitute cluster/addons/addon-manager/kube-addons-main.sh $out/bin/kube-addons \
+    substitute ${kubernetes-unwrapped}/share/addon-manager/kube-addons-main.sh $out/bin/kube-addons \
       --subst-var out
 
     chmod +x $out/bin/kube-addons
     wrapProgram $out/bin/kube-addons --set "KUBECTL_BIN" "$out/bin/kubectl"
 
-    cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons-lib.sh
+    cp ${kubernetes-unwrapped}/share/addon-manager/kube-addons.sh $out/bin/kube-addons-lib.sh
 
     installShellCompletion --cmd kubeadm \
       --bash <($out/bin/kubeadm completion bash) \
@@ -96,11 +57,8 @@ buildGoModule (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru = {
-    updateScript = nix-update-script { };
-    tests = nixosTests.kubernetes // {
-      inherit kubectl;
-    };
+  passthru.tests = nixosTests.kubernetes // {
+    inherit kubectl;
   };
 
   meta = {
@@ -109,4 +67,4 @@ buildGoModule (finalAttrs: {
     homepage = "https://kubernetes.io";
     platforms = lib.platforms.linux;
   };
-})
+}
