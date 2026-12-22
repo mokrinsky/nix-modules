@@ -5,7 +5,7 @@
   nix-update-script,
 }:
 let
-  version = "2026-02-08";
+  version = "2026-12-18";
 in
 stdenvNoCC.mkDerivation {
   pname = "marksman-bin";
@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/artempyanykh/marksman/releases/download/${version}/marksman-macos";
-    hash = "sha256-aoAcF7WsDbppeHxSgrOzvUFuZsliU/rgmNMRxrvRgzs=";
+    hash = "sha256-1KxmYYD6FImsKpAY4KdnzqB4BcD/y0WJBHertNtmt6s=";
   };
 
   dontUnpack = true;
